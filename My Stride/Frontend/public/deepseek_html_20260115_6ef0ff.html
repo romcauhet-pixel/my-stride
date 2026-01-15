@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="MyStride - Coach Running AI avec DeepSeek" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mystride-ai.com/" />
+    <meta property="og:title" content="MyStride - Coach Running IA" />
+    <meta property="og:description" content="Entraînez-vous avec intelligence. Coach running personnalisé avec IA." />
+    <meta property="og:image" content="%PUBLIC_URL%/og-image.png" />
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://mystride-ai.com/" />
+    <meta property="twitter:title" content="MyStride - Coach Running IA" />
+    <meta property="twitter:description" content="Entraînez-vous avec intelligence. Coach running personnalisé avec IA." />
+    <meta property="twitter:image" content="%PUBLIC_URL%/og-image.png" />
+    
+    <title>MyStride AI - Coach Running Intelligent</title>
+    
+    <style>
+      /* Pré-chargement des polices */
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+      
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+        background: #0f172a;
+        color: white;
+        overflow-x: hidden;
+      }
+      
+      /* Animation de chargement */
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      
+      .fade-in {
+        animation: fadeIn 0.5s ease-out;
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>
+      <div style="
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        text-align: center;
+        padding: 2rem;
+        background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      ">
+        <div>
+          <h1 style="font-size: 2rem; margin-bottom: 1rem; color: #8b5cf6;">
+            MyStride AI
+          </h1>
+          <p style="font-size: 1.1rem; color: #cbd5e1; margin-bottom: 2rem;">
+            Pour utiliser MyStride, vous devez activer JavaScript.
+          </p>
+          <p style="color: #94a3b8;">
+            Cette application nécessite JavaScript pour fonctionner.<br>
+            Veuillez activer JavaScript dans les paramètres de votre navigateur.
+          </p>
+        </div>
+      </div>
+    </noscript>
+    
+    <div id="root"></div>
+    
+    <!-- Message de chargement -->
+    <div id="loading" style="
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    ">
+      <div style="text-align: center;">
+        <div style="
+          width: 60px;
+          height: 60px;
+          border: 4px solid rgba(139, 92, 246, 0.3);
+          border-top-color: #8b5cf6;
+          border-radius: 50%;
+          margin: 0 auto 1.5rem;
+          animation: spin 1s linear infinite;
+        "></div>
+        <h2 style="color: #8b5cf6; margin-bottom: 0.5rem;">MyStride AI</h2>
+        <p style="color: #cbd5e1;">Chargement du coach running intelligent...</p>
+      </div>
+    </div>
+    
+    <script>
+      // Masquer le loading quand React est prêt
+      document.getElementById('root').addEventListener('DOMSubtreeModified', function() {
+        if (document.getElementById('root').children.length > 0) {
+          document.getElementById('loading').style.display = 'none';
+        }
+      });
+      
+      // Animation spin pour le loader
+      const style = document.createElement('style');
+      style.textContent = `
+        @keyframes spin {
+          to { transform: rotate(360deg); }
+        }
+      `;
+      document.head.appendChild(style);
+    </script>
+  </body>
+</html>
